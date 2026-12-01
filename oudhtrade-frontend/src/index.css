@@ -1,0 +1,307 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Warm neutral surface & background palette */
+  --ot-bg-page: #f5f3ee;
+  --ot-bg-sidebar: #fcfbf9;
+  --ot-bg-surface: #ffffff;
+  --ot-bg-hover: #f2efe8;
+  --ot-bg-active: #efeae0;
+  --ot-bg-avatar: #efeae0;
+  --ot-bg-brand: #2a1d12;
+
+  /* Borders & dividers */
+  --ot-border-subtle: #eae6dd;
+  --ot-border-control: #dcd7cc;
+  --ot-border-table: #ccc7bc;
+  --ot-border-focus: #9c9488;
+
+  /* Typography */
+  --ot-text-primary: #1c1b19;
+  --ot-text-secondary: #3a3833;
+  --ot-text-group: #24221f;
+  --ot-text-muted: #6e6a63;
+  --ot-text-soft: #7d7870;
+  --ot-text-count: #8a857c;
+  --ot-text-brand-accent: #e5a952;
+
+  /* Status badge tokens */
+  --ot-badge-published-bg: #e5f3e8;
+  --ot-badge-published-text: #1f6b3a;
+  --ot-badge-waiting-bg: #fdf1d6;
+  --ot-badge-waiting-text: #9a5b0a;
+  --ot-badge-draft-bg: #e4eefb;
+  --ot-badge-draft-text: #255ba8;
+  --ot-badge-fallback-bg: #efebe2;
+  --ot-badge-fallback-text: #6d665a;
+
+  /* Action bar & buttons */
+  --ot-btn-muted-bg: #9c9387;
+  --ot-btn-active-bg: #6b6458;
+  --ot-btn-active-hover: #585147;
+  --ot-shadow-bar: 0 2px 10px rgba(0, 0, 0, 0.06);
+
+  /* Dimensions & spacing */
+  --ot-sidebar-width: 232px;
+  --ot-header-height: 54px;
+  --ot-radius-sm: 6px;
+  --ot-radius-md: 8px;
+  --ot-space-page-x: 34px;
+  --ot-space-page-t: 26px;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', Arial, sans-serif;
+  color: var(--ot-text-primary);
+  background: var(--ot-bg-surface);
+  -webkit-font-smoothing: antialiased;
+}
+
+.sidebar-scroll::-webkit-scrollbar {
+  width: 0;
+}
+
+@layer components {
+  .ot-sidebar {
+    width: var(--ot-sidebar-width);
+    background-color: var(--ot-bg-sidebar);
+    border-right: 1px solid var(--ot-border-subtle);
+    flex-shrink: 0;
+    overflow-y: auto;
+  }
+
+  .ot-nav-item {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: 29px;
+    padding: 4px 10px;
+    border-radius: var(--ot-radius-sm);
+    font-size: 12.5px;
+    text-align: left;
+    color: var(--ot-text-secondary);
+  }
+
+  .ot-nav-item:hover {
+    background-color: var(--ot-bg-hover);
+  }
+
+  .ot-nav-item--active {
+    background-color: var(--ot-bg-active);
+    font-weight: 500;
+    color: var(--ot-text-primary);
+  }
+
+  .ot-nav-section {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 28px;
+    padding: 0 10px;
+    border-radius: var(--ot-radius-sm);
+    font-size: 12px;
+    font-weight: 500;
+    text-align: left;
+    color: var(--ot-text-muted);
+  }
+
+  .ot-nav-section:hover {
+    background-color: var(--ot-bg-hover);
+  }
+
+  .ot-nav-group {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 30px;
+    padding: 5px 10px;
+    border-radius: var(--ot-radius-sm);
+    font-size: 12.5px;
+    font-weight: 600;
+    line-height: 15px;
+    text-align: left;
+    color: var(--ot-text-group);
+  }
+
+  .ot-nav-group:hover {
+    background-color: var(--ot-bg-hover);
+  }
+
+  .ot-header {
+    height: var(--ot-header-height);
+    background-color: var(--ot-bg-surface);
+    border-bottom: 1px solid var(--ot-border-subtle);
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  .ot-main {
+    flex: 1;
+    height: 100%;
+    overflow-y: auto;
+    background-color: var(--ot-bg-page);
+    padding: var(--ot-space-page-t) var(--ot-space-page-x) 40px;
+  }
+
+  .ot-breadcrumb {
+    font-size: 12px;
+    color: var(--ot-text-muted);
+  }
+
+  .ot-page-title {
+    margin-top: 8px;
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 26px;
+    letter-spacing: -0.01em;
+    color: var(--ot-text-primary);
+  }
+
+  .ot-page-desc {
+    margin-top: 4px;
+    max-width: 620px;
+    font-size: 13px;
+    line-height: 18px;
+    color: var(--ot-text-muted);
+  }
+
+  .ot-tabs {
+    margin-top: 22px;
+    display: flex;
+    height: 34px;
+    align-items: flex-end;
+    gap: 18px;
+  }
+
+  .ot-tab {
+    height: 34px;
+    padding: 0 6px;
+    font-size: 13px;
+    color: var(--ot-text-muted);
+  }
+
+  .ot-tab--active {
+    border-bottom: 2px solid var(--ot-bg-brand);
+    font-weight: 600;
+    color: var(--ot-text-primary);
+  }
+
+  .ot-filter-label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--ot-text-secondary);
+  }
+
+  .ot-select {
+    height: 34px;
+    width: 100%;
+    appearance: none;
+    border-radius: var(--ot-radius-sm);
+    border: 1px solid var(--ot-border-control);
+    background-color: var(--ot-bg-surface);
+    padding: 0 28px 0 10px;
+    font-size: 12.5px;
+    color: var(--ot-text-group);
+    outline: none;
+  }
+
+  .ot-select:focus {
+    border-color: var(--ot-border-focus);
+  }
+
+  .ot-table {
+    overflow: hidden;
+    border-radius: var(--ot-radius-md);
+    border: 1px solid var(--ot-border-table);
+    background-color: var(--ot-bg-surface);
+  }
+
+  .ot-table-head {
+    height: 34px;
+    align-items: center;
+    border-bottom: 1px solid var(--ot-border-subtle);
+    padding: 0 14px;
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--ot-text-muted);
+  }
+
+  .ot-table-row {
+    width: 100%;
+    align-items: center;
+    padding: 0 14px;
+    text-align: left;
+    font-size: 12.5px;
+  }
+
+  .ot-table-row:hover {
+    background-color: #faf8f4;
+  }
+
+  .ot-badge {
+    display: inline-flex;
+    height: 24px;
+    align-items: center;
+    gap: 5px;
+    border-radius: 9999px;
+    padding: 0 10px;
+    font-size: 11.5px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .ot-badge--published {
+    background-color: var(--ot-badge-published-bg);
+    color: var(--ot-badge-published-text);
+  }
+
+  .ot-badge--waiting {
+    background-color: var(--ot-badge-waiting-bg);
+    color: var(--ot-badge-waiting-text);
+  }
+
+  .ot-badge--draft {
+    background-color: var(--ot-badge-draft-bg);
+    color: var(--ot-badge-draft-text);
+  }
+
+  .ot-badge--fallback {
+    background-color: var(--ot-badge-fallback-bg);
+    color: var(--ot-badge-fallback-text);
+  }
+
+  .ot-action-bar {
+    margin-top: 20px;
+    display: flex;
+    height: 48px;
+    align-items: center;
+    justify-content: space-between;
+    border-radius: var(--ot-radius-md);
+    border: 1px solid var(--ot-border-subtle);
+    background-color: var(--ot-bg-surface);
+    padding: 0 16px;
+    box-shadow: var(--ot-shadow-bar);
+  }
+
+  .ot-action-btn {
+    height: 32px;
+    border-radius: var(--ot-radius-sm);
+    padding: 0 14px;
+    font-size: 12px;
+    font-weight: 500;
+    color: #ffffff;
+  }
+}

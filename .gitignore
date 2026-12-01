@@ -1,0 +1,24 @@
+# Environment variables
+.env
+.env.local
+oudhtrade-backend/.env
+oudhtrade-frontend/.env
+
+# Backend / Maven / Java
+oudhtrade-backend/target/
+*.class
+*.jar
+*.war
+*.log
+
+# Frontend / Node
+oudhtrade-frontend/node_modules/
+oudhtrade-frontend/dist/
+oudhtrade-frontend/.vite/
+
+# IDE / OS
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
