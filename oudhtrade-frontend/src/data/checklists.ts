@@ -1,5 +1,4 @@
 import type { Checklist } from '../types/checklist';
-export type { Checklist, StatusKind } from '../types/checklist';
 
 export const CHECKLISTS: Checklist[] = [
   {
