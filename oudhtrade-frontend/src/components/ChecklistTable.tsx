@@ -1,4 +1,4 @@
-import type { Checklist } from '../data/checklists';
+import type { Checklist } from '../types/checklist';
 import StatusBadge from './StatusBadge';
 
 const COLS = ['Country', 'Role', 'Status', 'Last published', 'Open cases'];

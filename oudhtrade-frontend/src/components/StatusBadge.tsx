@@ -1,5 +1,5 @@
 import { AlertTriangle, Check, Clock } from 'lucide-react';
-import type { StatusKind } from '../data/checklists';
+import type { StatusKind } from '../types/checklist';
 
 const BADGE_CLASS: Record<StatusKind, string> = {
   published: 'ot-badge ot-badge--published',

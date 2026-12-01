@@ -5,13 +5,18 @@ oudhtrade-backend/.env
 oudhtrade-frontend/.env
 
 # Backend / Maven / Java
+target/
 oudhtrade-backend/target/
+oudhtrade-backend/data/
 *.class
 *.jar
 *.war
 *.log
 
 # Frontend / Node
+node_modules/
+dist/
+build/
 oudhtrade-frontend/node_modules/
 oudhtrade-frontend/dist/
 oudhtrade-frontend/.vite/
@@ -20,5 +25,6 @@ oudhtrade-frontend/.vite/
 .idea/
 *.iml
 .vscode/
+.vscode/settings.json
 .DS_Store
 Thumbs.db

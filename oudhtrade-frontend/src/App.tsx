@@ -5,7 +5,8 @@ import Header from './components/Header';
 import FilterSelect from './components/FilterSelect';
 import ChecklistTable from './components/ChecklistTable';
 import Dialog from './components/Dialog';
-import { CHECKLISTS, CONDITIONS, type Checklist } from './data/checklists';
+import { CHECKLISTS, CONDITIONS } from './data/checklists';
+import type { Checklist } from './types/checklist';
 
 const TABS = ['Checklists', 'Other documents', 'History'] as const;
 type Tab = (typeof TABS)[number];
