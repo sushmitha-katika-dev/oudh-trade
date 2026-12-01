@@ -1,18 +1,5 @@
-export type StatusKind = 'published' | 'waiting' | 'draft' | 'fallback';
-
-export interface Checklist {
-  id: string;
-  country: string;
-  role: string;
-  roleCategory: string;
-  condition: string;
-  region: string;
-  status: StatusKind;
-  statusLabel: string;
-  lastPublished: string;
-  openCases: string;
-  documents: string[];
-}
+import type { Checklist } from '../types/checklist';
+export type { Checklist, StatusKind } from '../types/checklist';
 
 export const CHECKLISTS: Checklist[] = [
   {
